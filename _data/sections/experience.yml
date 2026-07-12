@@ -1,0 +1,12 @@
+title: Experience
+layout: list
+content:
+  - layout: left
+    title: 카카오엔터프라이즈
+    sub_title: Client개발팀 · 백엔드 엔지니어
+    caption: 2024.04 ~ 현재
+    link: https://kakaoenterprise.com/
+    description: |
+      카카오엔터프라이즈는 클라우드 플랫폼(카카오클라우드)을 중심으로 기업 고객에게 IT 인프라·솔루션을 제공하는 B2B 테크 기업입니다.
+
+      Client개발팀에서 카카오클라우드의 OpenAPI, Terraform Provider, SDK를 개발·운영하며 개발자 사용성과 운영 안정성을 개선하고 있습니다.

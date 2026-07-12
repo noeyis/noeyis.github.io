@@ -1,0 +1,32 @@
+{% if site.projects %}
+  {% assign projects = site.projects | sort: "order" %}
+  {% for project in projects %}
+    <div class="row clearfix layout layout-{{ project.item_layout | default: 'left' }} border-{{ project.border | default: 'no' }}">
+    <div class="col-xs-12 col-sm-4 col-md-3 col-print-12 details">
+      <h4 id="{{ project.title | slugify }}">{{ project.title }}</h4>
+      {%- if project.sub_title -%}<p><b>{{ project.sub_title }}</b></p>{%- endif -%}
+      {%- if project.caption -%}<p>{{ project.caption }}</p>{%- endif -%}
+
+      {%- if project.link -%}
+        {% include a.html href=project.link class="link" %}
+          {%- if project.link_text -%}{{ project.link_text }}{%- else -%}{{ project.link }}{%- endif -%}
+        </a>
+      {%- endif -%}
+
+      <p class="no-print aditional-links">
+        {% for link in project.additional_links %}
+          {% include a.html href=link.url class="" %}
+            <i class="{{ link.icon }}" title="{{ link.title | escape }}"></i>
+          </a>
+        {% endfor %}
+      </p>
+    </div>
+    <div class="col-xs-12 col-sm-8 col-md-9 col-print-12 content">
+      {%- if project.quote -%}
+        <p class="quote">{{ project.quote }}</p>
+      {%- endif -%}
+      {{ project.content }}
+    </div>
+    </div>
+  {% endfor %}
+{% endif %}

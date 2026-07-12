@@ -1,0 +1,11 @@
+{%- assign profile = site.data.profile -%}
+{%- assign settings = site.data.site -%}
+<div class="container footer-container">
+  <p>
+    {{ profile.name | escape }} -
+    <a href="mailto:{{ profile.email }}" target="_blank">{{ profile.email | escape }}</a>
+    {%- if settings.footer_show_references -%}
+      &nbsp;- {{ settings.references_title | default: "References on request" }}
+    {%- endif -%}
+  </p>
+</div>

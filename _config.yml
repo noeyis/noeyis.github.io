@@ -1,0 +1,27 @@
+# Jekyll and remote theme build settings
+repository: noeyis/noeyis.github.io
+version: 2
+remote_theme: sproogen/resume-theme
+
+collections:
+  projects:
+    output: false
+
+sass:
+  sass_dir: _sass
+  style: compressed
+
+plugins:
+  - jekyll-seo-tag
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - lib/
+  - scripts/
+  - docker-compose.yml

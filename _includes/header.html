@@ -1,0 +1,14 @@
+{%- assign profile = site.data.profile -%}
+<div class="container header-container">
+  <div class="row">
+    <div class="col-xs-12 header-left">
+      <h1>{{ profile.name | escape }}</h1>
+      <h2>{{ profile.title | escape }}</h2>
+      {%- if profile.email -%}
+        <p>
+          Email: <a href="mailto:{{ profile.email }}" target="_blank"><strong>{{ profile.email | escape }}</strong></a>
+        </p>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
