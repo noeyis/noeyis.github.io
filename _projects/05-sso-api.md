@@ -12,6 +12,6 @@ quote: 사내 계정 기반 인증을 중앙에서 처리하고, 여러 어드�
 **기술 스택** Kotlin, Spring Boot, Spring MVC, Redis
 
 - **공통 로그인 및 Token Lifecycle 구현**
-  - 사내 계정 서비스와 연동해 사용자 계정 정보를 검증하고 로그인을 처리함
-  - **Access Token·Refresh Token의 발급·검증·재발급** 흐름을 구현함
-  - 로그인과 Token Lifecycle을 공통 SSO API로 중앙화해 **여러 어드민 서비스가 동일한 인증 흐름을 재사용**하도록 구성함
+  - 사내 계정 서비스와 연동해 사용자 계정 정보를 검증하고 로그인을 처리
+  - **Access Token·Refresh Token의 발급·검증·재발급** 흐름을 구현
+  - 로그인과 Token Lifecycle을 공통 SSO API로 중앙화해 **여러 어드민 서비스가 동일한 인증 흐름을 재사용**하도록 구성

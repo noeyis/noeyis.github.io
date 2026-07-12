@@ -12,11 +12,11 @@ Claude Code의 Skills·Agents와 프로젝트별 개발 규칙을 구성해 Open
 **기술 스택** Claude Code, Skills·Agents, LLM CLI, Next.js
 
 - **OpenAPI 코드 생성기**
-  - OpenAPI Gateway 구조와 저장소 개발 규칙을 Skills·Agents가 실행할 수 있는 규칙으로 정의하고, **API 명세를 입력하면 기존 프로젝트 구조에 맞는 코드를 생성**하도록 구현함
-  - Request·Response DTO와 Transform Processor는 자동 생성하고, 도메인 판단이 필요한 Validation Processor는 Stub으로 생성하도록 책임을 분리함
-  - 생성 전 대상 API 분석·실행 계획·개발자 검토 단계를 구성하고, API 메타데이터와 보일러플레이트 생성을 자동화해 **3개 서비스 연동 개발에 적용함**
+  - OpenAPI Gateway 구조와 저장소 개발 규칙을 Skills·Agents가 실행할 수 있는 규칙으로 정의하고, **API 명세를 입력하면 기존 프로젝트 구조에 맞는 코드를 생성**하도록 구현
+  - Request·Response DTO와 Transform Processor는 자동 생성하고, 도메인 판단이 필요한 Validation Processor는 Stub으로 생성하도록 책임을 분리
+  - 생성 전 대상 API 분석·실행 계획·개발자 검토 단계를 구성하고, API 메타데이터와 보일러플레이트 생성을 자동화해 **3개 서비스 연동 개발에 적용**
 - **OpenAPI 어드민 콘솔**
-  - 여러 시스템에 분산된 OpenAPI 운영 작업을 하나의 웹 콘솔에서 처리할 수 있도록 **Next.js 기반 프론트엔드와 백엔드를 직접 설계·구현함**
-  - OpenAPI 설정 관리, 배포 상태, 미배포 커밋 확인 기능을 통합하고 **스테이지 환경에 배포해 팀에서 사용**하도록 구성함
-  - 설정 변경과 배포 현황 확인 과정에서 발생하는 반복 작업과 시스템 간 이동을 줄임
-  - Rate Limit 관리 기능을 추가 개발 중임
+  - 여러 시스템에 분산된 OpenAPI 운영 작업을 하나의 웹 콘솔에서 처리할 수 있도록 **Next.js 기반 프론트엔드와 백엔드를 직접 설계·구현**
+  - OpenAPI 설정 관리, 배포 상태, 미배포 커밋 확인 기능을 통합하고 **스테이지 환경에 배포해 팀에서 사용**하도록 구성
+  - 설정 변경 및 배포 현황 확인 과정의 반복 작업과 시스템 간 이동 감소
+  - Rate Limit 관리 기능 추가 개발 중
