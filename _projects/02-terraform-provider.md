@@ -19,7 +19,7 @@ quote: 카카오클라우드의 인프라 리소스를 코드로 선언하고 �
   
 - **Terraform State 일관성 및 반복 Diff 개선**
   - API 기본값·서버 자동 생성 값·컬렉션 순서·Import 응답 차이로 인해 실제 리소스를 변경하지 않아도 Terraform Plan에 변경 사항이 반복해서 나타나는 문제를 개선
-  - Image 생성 시에는 원본 볼륨 ID가 필요하지만 조회·Import 응답에는 포함되지 않는 계약 차이를 해결하기 위해, **생성 시에만 필요한 값을 `ModifyPlan`에서 Create·Import 상황에 따라 검증**하도록 구성
+  - Image 생성 시에는 원본 볼륨 ID가 필요하지만 조회·Import 응답에는 포함되지 않는 계약 차이를 해결하기 위해, **생성 시에만 필요한 값을** ModifyPlan**에서 Create·Import 상황에 따라 검증**하도록 구성
   - API 응답의 기본값과 자동 생성 값을 State에 일관되게 반영하고, 순서가 의미 없는 데이터는 Set 또는 정렬된 값으로 관리해 **Plan과 실제 리소스 상태가 수렴**하도록 구현
 
 - **OpenAPI 스펙 정규화 및 DTO Compaction**
