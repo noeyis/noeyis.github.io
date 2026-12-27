@@ -3,10 +3,14 @@ layout: list
 content:
   - layout: left
     title: 카카오엔터프라이즈
-    sub_title: Client개발팀 · 백엔드 엔지니어
+    sub_title: Client개발팀 OpenAPI플랫폼파트 · 백엔드 엔지니어
     caption: 2024.04 ~ 현재
     link: https://kakaoenterprise.com/
     description: |
-      카카오엔터프라이즈는 클라우드 플랫폼(카카오클라우드)을 중심으로 기업 고객에게 IT 인프라·솔루션을 제공하는 B2B 테크 기업입니다.
+      카카오엔터프라이즈는 클라우드 플랫폼 카카오클라우드를 통해 기업에 IT 인프라와 솔루션을 제공합니다.
 
-      Client개발팀에서 카카오클라우드의 OpenAPI, Terraform Provider, SDK를 개발·운영하며 개발자 사용성과 운영 안정성을 개선하고 있습니다.
+      - 컴퓨팅·네트워크·스토리지·Kubernetes 등 클라우드 서비스의 공식 OpenAPI 설계·개발·운영
+      - 클라우드 인프라 관리를 위한 Terraform Provider 개발 및 다중 언어 SDK 생성 체계 구축
+      - Flink CDC 기반 클라우드 리소스 조회 모델 개발
+      - 사내 통합 인증 시스템 설계·구축 및 OIDC 전환
+      - API 품질 기준 수립 및 Kubernetes 기반 배포·운영 자동화 주도

@@ -2,34 +2,25 @@
 order: 2
 item_layout: top-middle
 border: weak
-title: 카카오클라우드 Terraform Provider 개발
+title: 카카오클라우드 Terraform Provider 개발 및 SDK 생성 자동화
 caption: 2025.07 ~ 현재
-quote: 카카오클라우드의 인프라 리소스를 코드로 선언하고 관리할 수 있도록 제공하는 공식 IaC 도구인 <a href="https://registry.terraform.io/providers/kakaoenterprise/kakaocloud/latest" target="_blank" rel="noopener noreferrer">Terraform Provider</a>입니다.
+quote: 카카오클라우드의 인프라를 코드로 생성하고 관리할 수 있도록 공식 <a href="https://registry.terraform.io/providers/kakaoenterprise/kakaocloud/latest" target="_blank" rel="noopener noreferrer">Terraform Provider</a>와 SDK를 개발한 프로젝트입니다.
 ---
 
-공식 OpenAPI 출시 이후 고객이 카카오클라우드의 인프라 리소스를 선언적으로 구성하고 관리할 수 있도록 Terraform Provider를 개발했습니다. 개발자 4명이 서비스 영역을 나눠 초기 약 3개월 동안 공개 버전을 개발했으며, Image·Public IP·Kubernetes Engine Provider와 Provider에서 사용하는 Go SDK를 담당했습니다.
+Terraform Provider의 Resource·Data Source를 설계·구현하고, 팀에서 공통으로 사용하는 Go SDK를 구축했습니다. 이후 API 명세 변경에 따른 SDK 호환성 문제를 해결하고 다중 언어 SDK 제공을 위한 명세 관리 체계를 구축했습니다.
 
-초기 공개 이후에는 담당 영역에서 유입된 운영 이슈와 Terraform Plan·State 정합성 문제를 개선했습니다.
+**기술 스택** Go, Python, Terraform Plugin Framework, OpenAPI Generator, GitHub Actions
 
-**기술 스택** Go, Terraform Plugin Framework, OpenAPI Generator, OpenAPI
+- **클라우드 리소스 상태 관리 및 변경 오류 개선**
+  - 컴퓨팅·네트워크·Kubernetes 등 다양한 클라우드 리소스의 Terraform Resource 및 Data Source를 설계하고, **비동기 작업 이후 실제 리소스가 요청한 상태에 도달했는지 확인하는 로직 구현**
+  - 실제 인프라에 변경이 없어도 **Terraform Plan에 변경 사항이 반복해서 표시되는 문제**를 서버 기본값 처리와 데이터 정렬 방식 개선으로 해결
+  - 리소스 교체 시 재생성에 필요한 값이 누락되면 기존 리소스가 먼저 삭제될 수 있어, **ModifyPlan에서 필수값을 사전에 검증**하도록 개선
 
-- **Image·Public IP·Kubernetes Engine Provider 개발**
-  - Image와 Public IP의 **Resource·Data Source를 신규 설계**하고 생성·조회·수정·삭제·Import 기능을 구현
-  - **Kubernetes Engine Provider를 개발**하고 클러스터의 생성·조회·수정·삭제 및 상태 관리 Lifecycle을 구현
-  
-- **Terraform State 일관성 및 반복 Diff 개선**
-  - API 기본값·서버 자동 생성 값·컬렉션 순서·Import 응답 차이로 인해 실제 리소스를 변경하지 않아도 Terraform Plan에 변경 사항이 반복해서 나타나는 문제를 개선
-  - Image 생성 시에는 원본 볼륨 ID가 필요하지만 조회·Import 응답에는 포함되지 않는 계약 차이를 해결하기 위해, **생성 시에만 필요한 값을** ModifyPlan**에서 Create·Import 상황에 따라 검증**하도록 구성
-  - API 응답의 기본값과 자동 생성 값을 State에 일관되게 반영하고, 순서가 의미 없는 데이터는 Set 또는 정렬된 값으로 관리해 **Plan과 실제 리소스 상태가 수렴**하도록 구현
+- **Go SDK 및 공통 클라이언트 구축**
+  - Terraform Provider 개발에 앞서 서비스별 인증·엔드포인트·API 버전 관리를 공통화한 **Go SDK 및 공통 클라이언트를 설계·구현**
 
-- **OpenAPI 스펙 정규화 및 DTO Compaction**
-  - Provider에서 사용하는 Go SDK를 카카오클라우드 OpenAPI의 Swagger 명세를 기반으로 생성
-  - 문서 작성용 저장소의 API 명세 관리 구조에서 발생하는 동일 도메인 객체의 API별 중복 선언 및 SDK 모델 중복 생성 문제 확인
-  - API의 operationId를 기준으로 모델명을 정규화하고, DTO 이름과 필드명·타입이 모두 같은 경우에만 공통 모델로 병합하는 Compaction 로직을 구현
-  - 모델 이름과 구조가 모두 일치하는 경우에만 병합하도록 제한하여 의미가 다른 DTO가 잘못 통합되는 위험을 방지
-  - components.schemas 모델 수를 **976개에서 824개로 152개(15.57%) 줄이고, 전체 OpenAPI JSON 크기를 약 18.03% 축소**해 Provider에서 공통 DTO·Mapper를 재사용할 수 있도록 개선
-
-- **Go SDK 생성 및 공통 Client 통합**
-  - Terraform Provider에서 사용할 서비스별 Go SDK를 OpenAPI Generator로 생성하고 하나의 모듈로 통합하는 작업을 **단독으로 수행**
-  - 인증 토큰, 서비스별 Endpoint, HTTP Client·Transport, API Version을 단일 진입점에서 설정하는 공통 Client를 구현해 서비스별 설정 중복 및 불일치 감소
-  - 생성한 SDK를 팀에 제공해 **4명의 개발자가 동일한 SDK와 Client 구성**을 기반으로 각 서비스의 Provider 기능을 개발하도록 지원
+- **다중 언어 SDK 명세 관리 및 호환성 개선**
+  - API 명세를 다시 생성할 때 중복된 모델의 이름이 바뀌어 기존 SDK 사용 코드가 동작하지 않는 문제 분석
+  - Go·Java·Python SDK의 공통 명세에서 모델 이름을 통일하고 이름과 구조가 동일한 모델을 병합해 **중복 스키마 152개 제거 및 전체 명세 크기 약 18% 축소**
+  - 개발용과 공개용 API 명세를 분리하고, Schema Lock으로 명세 변경을 감지해 **담당자가 승인한 변경만 SDK에 반영**하도록 구현
+  - 개선된 명세 기반의 Go SDK를 Terraform Provider의 9개 서비스에 적용하고 OpenAPI 버전에 맞춰 SDK 릴리스 관리

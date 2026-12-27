@@ -2,32 +2,26 @@
 order: 1
 item_layout: top-middle
 border: weak
-title: 카카오클라우드 OpenAPI 개발
+title: 카카오클라우드 OpenAPI 설계 및 개발
 caption: 2024.11 ~ 현재
-quote: 카카오클라우드의 인프라 리소스를 외부 고객과 내부 서비스가 코드로 제어할 수 있도록 제공하는 공식 <a href="https://docs.kakaocloud.com/openapi" target="_blank" rel="noopener noreferrer">OpenAPI</a>입니다.
+quote: 카카오클라우드의 인프라 리소스를 코드로 제어할 수 있도록 제공하는 공식 <a href="https://docs.kakaocloud.com/reference" target="_blank" rel="noopener noreferrer">OpenAPI</a>입니다.
 ---
 
-기존에는 외부에 제공되는 공식 OpenAPI가 없었고, 서비스별 백엔드 API가 서로 다른 규격으로 개발되어 있었습니다. 필드 명명 방식, URI, 상태 코드, 페이지네이션, 에러 형식과 응답 구조가 서비스마다 상이하여 외부 고객과 내부 서비스가 일관된 방식으로 인프라 리소스를 제어하기 어려웠습니다.
+서비스별 백엔드 API는 요청·응답 규격이 서로 달랐고, 이미 콘솔과 일부 외부 고객이 사용하고 있어 변경에 제약이 있었습니다. 기존 사용 환경에 영향을 주지 않으면서 일관된 외부 API를 제공하기 위해 Spring Cloud Gateway 기반의 OpenAPI를 공동 설계·구현했습니다.
 
-이를 해결하기 위해 서비스별 백엔드 API를 공통 규격으로 변환하고, 인증·검증·요청 및 응답 변환을 Gateway에서 일관되게 처리하는 공식 OpenAPI를 개발했습니다. 초기 약 3~4개월 동안 개발자 2명이 6개 서비스의 약 200개 API를 구현했으며, 현재는 동일한 구조를 기반으로 9개 서비스까지 확장되었습니다.
+**기술 스택** Kotlin, Spring Boot, Spring Cloud Gateway, Spring WebFlux, Redis, MongoDB, Kubernetes
 
-**기술 스택** Kotlin, Spring Boot, Spring Cloud Gateway, Spring WebFlux, Redis, MongoDB, Kubernetes, GitHub Actions, Argo CD, Vault, OpenTelemetry, Jaeger
+- **메타데이터 기반 Gateway 설계**
+  - 개발자 2명이 정해진 출시 일정에 맞춰 여러 API를 개발할 수 있도록 메타데이터 기반 라우팅 구조를 공동 설계·구현
+  - 인증, 권한 확인, 감사 로그 기록은 Gateway에서 공통으로 처리하고 서비스별 검증·변환 로직은 Processor로 분리해 **단순 연동 API는 YAML 설정만으로 제공**
+  - 외부 API 응답을 기다리는 시간이 긴 Gateway의 특성을 고려해 WebFlux 기반 논블로킹 방식 적용
 
-- **메타데이터 기반 API 정의 및 동적 라우팅**
-  - API별 Controller·라우팅 코드의 중복을 줄이고 서비스 확장에 대응하기 위해, HTTP Method·Path·대상 API·DTO·권한·Processor 등을 메타데이터로 정의하고 애플리케이션 시작 시 검증된 Route를 동적으로 등록하는 Gateway 구조를 **공동 설계·구현**
-  - 별도 검증이나 변환이 필요 없는 API는 메타데이터 등록만으로 노출하고, 서비스별 검증·데이터 변환이 필요한 API에만 DTO, Validation·Transform Processor 및 Error Translator를 구현하도록 공통 처리와 확장 영역을 분리
-  - 초기 약 200개 API 중 **대략 절반을 구현**하고 **Kubernetes Engine API 전체를 담당**해, 외부 API 계약 표준화와 복합 클라우드 리소스의 검증·변환을 구현
+- **클라우드 인프라 API 연동 및 표준화**
+  - 컴퓨팅·네트워크·스토리지·Kubernetes 등 다양한 클라우드 서비스의 백엔드 API를 연동하고, 요청·응답 구조와 페이지네이션을 공통 규격으로 표준화
+  - 신규 서비스 연동 전 백엔드 팀과 API 명세, 오류 코드 및 응답 기준 조율
+  - 서비스별 도메인 규칙을 분석해 **리소스 상태·의존 관계·사용 한도를 Gateway에서 사전 검증**
+  - 여러 백엔드 API 호출이 필요한 기능은 **Gateway에서 연관 리소스를 조회하고 API 호출 순서와 단계별 오류 처리를 구현**
 
-- **공통 인터페이스 표준화 및 하위 호환성**
-  - 서비스별로 상이했던 필드명, URI, 상태 코드, 페이지네이션, 에러 형식과 응답 구조를 공통 외부 API 규격으로 표준화
-  - 요청 버전에 따라 DTO·Validation·Transform Processor를 분리해 기존 SDK와 Terraform Provider 사용 방식 유지
-  - 기존 사용 시나리오를 재현한 Terraform 구성 파일로 구버전 요청과 Provider 주요 사용 흐름의 회귀 검증을 자동화하고, 약 6개월간 관련 호환 오류 0건 유지
-
-- **Vault 기반 외부 Secret 관리**
-  - Namespace 삭제 시 Secret이 함께 유실되어 수동 복구가 필요한 장애를 경험하고, 원인이 애플리케이션이 아니라 Secret 원본이 Namespace 생명주기에 종속된 기존 관리 구조에 있다고 판단
-  - 기존 Vault·Argo CD Vault Plugin을 적용해 Secret 원본을 Kubernetes 외부에서 관리하고, 자동 동기화와 Self Heal을 통해 Namespace 재생성 시 복원되도록 개선
-  - Namespace 삭제·재생성으로 자동 복구를 직접 검증했으며, 적용 후 **1년 넘게 Secret 유실로 수동 복구가 필요한 동일 장애 0건**을 유지
-  
-- **배포 자동화 및 분산 추적**
-  - Kubernetes 배포 구조와 GitHub Actions 기반 애플리케이션 빌드·컨테이너 이미지 생성·환경 반영 흐름을 구현
-  - OpenTelemetry·Jaeger를 연동하고 Gateway 처리 단계별 Span의 오류·소요시간을 시각화해 **오류 발생 단계와 지연 구간을 요청 단위로 식별**하도록 개선
+- **API 버전 관리 및 하위 호환성**
+  - 요청 버전에 따라 DTO와 검증·변환 로직을 선택하고 변경된 부분만 버전별로 분리해 **기존 SDK 및 Terraform Provider와의 호환성 유지**
+  - 기존 사용자의 Terraform 구성 파일을 재현해 API 변경 이후에도 주요 기능이 정상 동작하는지 자동 검증
