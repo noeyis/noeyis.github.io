@@ -2,26 +2,10 @@ title: Skills
 layout: list
 content:
   - layout: left
-    title: Languages
-    description: |
-      Kotlin, Java, Go, Python
-
-  - layout: left
     title: Backend
     description: |
-      Spring Boot, Spring WebFlux, Spring Cloud Gateway, Spring Security
-
-  - layout: left
-    title: Database
-    description: |
-      MongoDB, Redis
-
-  - layout: left
-    title: Data & Workflow
-    description: |
-      Apache Flink, Temporal
-
-  - layout: left
-    title: Infra & DevOps
-    description: |
-      Kubernetes, Terraform Plugin Framework, GitHub Actions, Argo CD
+      - Kotlin, Java, Go, Python
+      - Spring Boot, Spring WebFlux, Spring Cloud Gateway, Spring Security
+      - MongoDB, Redis
+      - Apache Flink, Temporal
+      - Kubernetes, Terraform Plugin Framework, GitHub Actions, Argo CD
